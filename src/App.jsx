@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
+import SupportChat from './components/SupportChat.jsx'
 import { PublicLayout, MemberLayout, AdminLayout } from './components/Shell.jsx'
 import Landing from './pages/Landing.jsx'
 import { Register, Login, Verify, Forgot, Reset } from './pages/Auth.jsx'
@@ -11,7 +12,9 @@ import { Overview, Campaigns, Deposits, Withdrawals, Members, Settings, AuditLog
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <SupportChat />
+      <Routes>
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Landing />} />
         <Route path="/register" element={<Register />} />
@@ -48,5 +51,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   )
 }

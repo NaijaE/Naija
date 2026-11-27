@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 
 const SUPPORT_EMAIL = 'godfreyexcel9@gmail.com'
 const TELEGRAM = 'https://t.me/+4Vxnw1RRIucwZGJk'
@@ -39,6 +40,7 @@ export default function SupportChat() {
   const [misses, setMisses] = useState(0)
   const [log, setLog] = useState([{ from: 'bot', t: 'Hi! I can answer common questions about earning, referrals, withdrawals and verification. What do you need help with?' }])
   const end = useRef(null)
+  const { pathname } = useLocation()
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }) }, [log, open])
 
   function send(e) {
@@ -57,6 +59,7 @@ export default function SupportChat() {
     '&body=' + encodeURIComponent('Hello Naija Earn team,\n\nMy question:\n' + (transcript || '') + '\n\nMy registered email/phone:\n')
   const showMail = misses > 0 || log.filter((m) => m.from === 'me').length >= 2
 
+  if (pathname.startsWith('/admin')) return null
   return (
     <>
       {open && (

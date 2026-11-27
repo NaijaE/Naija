@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import SupportChat from './SupportChat.jsx'
+import TelegramCard from './TelegramCard.jsx'
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import { useAuth, logout, usePublicConfig, naira } from '../api.js'
@@ -125,8 +125,7 @@ export function MemberLayout() {
     <>
       <DemoBar />
       <Bar brandTo="/app" links={[['/app', 'Dashboard', true], ['/app/videos', 'Videos'], ['/app/advertise', 'Advertise'], ['/app/campaigns', 'My campaigns'], ['/app/referrals', 'Referrals'], ['/app/withdraw', 'Withdraw'], ['/app/account', 'Account']]} />
-      <main className="container stack" style={{ paddingTop: 24 }}><Outlet /></main>
-      <SupportChat />
+      <main className="container stack" style={{ paddingTop: 24 }}><TelegramCard /><Outlet /></main>
       <Footer />
     </>
   )
