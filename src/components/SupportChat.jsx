@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
-const SUPPORT_EMAIL = 'godfreyexcel9@gmail.com'
+const SUPPORT_EMAIL = 'naijaearnofficial@gmail.com'
 const TELEGRAM = 'https://t.me/+4Vxnw1RRIucwZGJk'
 
 // Edit the answers below any time. "keys" are words that trigger the answer.
