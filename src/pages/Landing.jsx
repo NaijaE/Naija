@@ -55,7 +55,7 @@ export default function Landing() {
       <section className="container stack section">
         <div className="center"><h2>How it works</h2></div>
         <div className="steps">
-          <div className="card lift"><h3>Join for free</h3><p className="muted">Sign up with your name, phone and email, then verify your contacts. No payment needed.</p></div>
+          <div className="card lift"><h3>Join for free</h3><p className="muted">Sign up with your name, phone and email. No payment needed.</p></div>
           <div className="card lift"><h3>Watch to the end</h3><p className="muted">Pick an approved sponsor video. A reward is credited only after the server validates a full, genuine view.</p></div>
           <div className="card lift"><h3>Withdraw to your bank</h3><p className="muted">Once your balance reaches {naira(cfg.minWithdrawalKobo)}, request a payout. Fees are shown before you submit.</p></div>
         </div>

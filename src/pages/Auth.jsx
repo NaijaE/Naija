@@ -15,7 +15,7 @@ export function Register() {
   const submit = async (e) => {
     e.preventDefault()
     setError(''); setBusy(true)
-    try { await register(f); nav('/verify') } catch (err) { setError(err.message) } finally { setBusy(false) }
+    try { await register(f); nav('/app') } catch (err) { setError(err.message) } finally { setBusy(false) }
   }
   return (
     <form className="card auth" onSubmit={submit} noValidate>

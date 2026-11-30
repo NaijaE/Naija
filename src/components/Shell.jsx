@@ -119,8 +119,7 @@ export function MemberLayout() {
   const { user, ready } = useAuth()
   if (!ready) return <Loading />
   if (!user) return <Navigate to="/login" replace />
-  if (user.role === 'ADMIN') return <Navigate to="/admin" replace />
-  if (!user.emailVerified || !user.phoneVerified) return <Navigate to="/verify" replace />
+  if (user.role === 'ADMIN') return <Navigate to="/admin" replace />
   return (
     <>
       <DemoBar />
