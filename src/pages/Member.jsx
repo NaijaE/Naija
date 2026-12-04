@@ -54,7 +54,7 @@ export function Dashboard() {
       <div className="grid g3">
         <Stat label="Total balance" value={naira(d.balanceKobo)} hint="Available to withdraw" />
         <Stat label="Today's earnings" value={naira(d.todayEarningsKobo)} hint="Resets at midnight (Africa/Lagos)" />
-        <Stat label="Referral earnings" value={naira(d.referralEarningsKobo)} hint={`${d.verifiedReferrals} verified referral${d.verifiedReferrals === 1 ? '' : 's'}`} />
+        <Stat label="Referral earnings" value={naira(d.referralEarningsKobo)} hint={`${d.verifiedReferrals} subscribed referral${d.verifiedReferrals === 1 ? '' : 's'}`} />
         <Stat label="Held in withdrawal requests" value={naira(held)} hint="Pending or approved, not yet paid" />
         <Stat label="Paid out" value={naira(paidOut)} hint="Confirmed bank payouts (after fees)" />
       </div>
@@ -75,13 +75,13 @@ export function Dashboard() {
       <div className="grid g2">
         <div className="card stack">
           <h2>Withdraw</h2>
-          <p className="muted">Minimum {naira(cfg.minWithdrawalKobo)}. Fee {naira(cfg.withdrawalFeeKobo)}, deducted from your payout. You need {d.referralsRequiredToWithdraw || 3} verified referrals to withdraw.</p>
+          <p className="muted">Minimum {naira(cfg.minWithdrawalKobo)}. Fee {naira(cfg.withdrawalFeeKobo)}, deducted from your payout. You need {d.referralsRequiredToWithdraw || 3} subscribed referrals to withdraw.</p>
           <Link className={'btn' + (canWithdraw ? '' : ' ghost')} to="/app/withdraw">{canWithdraw ? 'Request withdrawal' : (d.verifiedReferrals < (d.referralsRequiredToWithdraw || 0) ? 'Referrals needed to withdraw' : `Reach ${naira(cfg.minWithdrawalKobo)} to withdraw`)}</Link>
         </div>
         <div className="card stack">
           <h2>Referrals</h2>
-          <p className="muted">{d.verifiedReferrals} of {d.referralsRequiredToWithdraw || 3} verified referrals needed to withdraw. {d.referralRewards ? <>You earn {Object.entries(d.referralRewards || {}).map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)} ${naira(v)}`).join(' · ')} when someone you invite buys that package, as long as you have a package yourself.</> : 'Referral rewards are not currently offered.'}</p>
-          {(d.referrals || []).slice(0, 5).map((x, i) => <div key={i} className="row small"><span>{x.name}</span><span className="muted">{x.bonusPaid ? `+${naira(x.bonusKobo)}` : x.verified ? 'Verified, no package yet' : 'Not verified yet'}</span></div>)}
+          <p className="muted">{d.verifiedReferrals} of {d.referralsRequiredToWithdraw || 3} subscribed referrals needed to withdraw. {d.referralRewards ? <>You earn {Object.entries(d.referralRewards || {}).map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)} ${naira(v)}`).join(' · ')} when someone you invite buys that package, as long as you have a package yourself.</> : 'Referral rewards are not currently offered.'}</p>
+          {(d.referrals || []).slice(0, 5).map((x, i) => <div key={i} className="row small"><span>{x.name}</span><span className="muted">{x.bonusPaid ? `+${naira(x.bonusKobo)}` : x.verified ? 'Verified, no package yet' : 'Not subscribed yet'}</span></div>)}
           <Link className="btn ghost" to="/app/referrals">Your referral code</Link>
         </div>
       </div>
@@ -258,7 +258,7 @@ export function Withdraw() {
       <div><h1 style={{ fontSize: '1.8rem' }}>Withdraw</h1><p className="muted">Minimum {naira(cfg.minWithdrawalKobo)} · Available {naira(bal)}</p></div>
       <div className="notice green">
         Fee: {naira(cfg.withdrawalFeeKobo)}, deducted from your payout. A request is marked paid only after the bank transfer is made and its reference recorded.
-        {need > 0 ? <>To withdraw you need <b>{need} verified referrals</b>. You have {have}.</> : null}
+        {need > 0 ? <>To withdraw you need <b>{need} subscribed referrals</b>. You have {have}.</> : null}
       </div>
       <form className="card stack" onSubmit={submit}>
         {msg ? <div className={'notice ' + (msg.bad ? 'red' : 'green')} role={msg.bad ? 'alert' : 'status'}>{msg.text}</div> : null}
@@ -269,7 +269,7 @@ export function Withdraw() {
         <div className="field"><label htmlFor="acn">Account name</label><input id="acn" value={f.accountName} onChange={set('accountName')} />
           <span className="small muted">Must match the name on the bank account. Operations check it before paying.</span></div>
         <label className="check"><input type="checkbox" checked={f.consent} onChange={set('consent')} /><span>I consent to Naija Earn processing this payout to the account above.</span></label>
-        <button className="btn" disabled={!meets || busy}>{meets ? (busy ? 'Submitting…' : 'Submit withdrawal request') : (!refsOk ? `Get ${need - have} more verified referral${need - have === 1 ? '' : 's'} to withdraw` : `Reach ${naira(cfg.minWithdrawalKobo)} to withdraw`)}</button>
+        <button className="btn" disabled={!meets || busy}>{meets ? (busy ? 'Submitting…' : 'Submit withdrawal request') : (!refsOk ? `Get ${need - have} more subscribed referral${need - have === 1 ? '' : 's'} to withdraw` : `Reach ${naira(cfg.minWithdrawalKobo)} to withdraw`)}</button>
       </form>
     </>
   )
@@ -294,10 +294,10 @@ export function Referrals() {
             : 'Rule: referral rewards are not currently offered. Referral counts are still recorded.'}
         </div>
       </div>
-      <div className="card"><h2>{verified.length} of {r.data.requiredToWithdraw || 3} verified referral{verified.length === 1 ? '' : 's'}</h2>
+      <div className="card"><h2>{verified.length} of {r.data.requiredToWithdraw || 3} subscribed referral{verified.length === 1 ? '' : 's'}</h2>
         {r.data.referred.length === 0 ? <p className="muted">No referrals yet.</p> : (
           <table><thead><tr><th>Joined</th><th>Member</th><th>Status</th><th>Reward</th></tr></thead><tbody>
-            {r.data.referred.map((x, i) => <tr key={i}><td>{fmtTime(x.joinedAt)}</td><td>{x.name}</td><td>{x.bonusPaid ? 'Package bought' : x.verified ? 'Verified, no package yet' : 'Not verified yet'}</td><td>{x.bonusPaid ? naira(x.bonusKobo) : '—'}</td></tr>)}
+            {r.data.referred.map((x, i) => <tr key={i}><td>{fmtTime(x.joinedAt)}</td><td>{x.name}</td><td>{x.bonusPaid ? 'Package bought' : x.verified ? 'Verified, no package yet' : 'Not subscribed yet'}</td><td>{x.bonusPaid ? naira(x.bonusKobo) : '—'}</td></tr>)}
           </tbody></table>
         )}</div>
     </>
